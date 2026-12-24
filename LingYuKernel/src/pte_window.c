@@ -61,7 +61,7 @@ static inline void linyu_pte_dc_cvac_range(unsigned long start, size_t len)
 	unsigned long addr;
 
 	for (addr = start & ~63UL; addr < start + len; addr += 64)
-		asm volatile("dc cvac, %0" :: "r"(addr));
+		asm volatile("dc cvac, %0" :: "r"(addr) : "memory");
 	dsb(ish);
 }
 
@@ -449,7 +449,7 @@ int linyu_read_line(phys_addr_t pa, void *dest)
 		g_pte_read_last_pfn = pa >> PAGE_SHIFT;
 	}
 
-	asm volatile("dc cvac, %0" :: "r"(g_pte_window + offset));
+	asm volatile("dc cvac, %0" :: "r"(g_pte_window + offset) : "memory");
 	dsb(ish);
 	memcpy(dest, (void *)(g_pte_window + offset), 64);
 	return 0;

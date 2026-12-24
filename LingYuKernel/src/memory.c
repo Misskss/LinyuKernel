@@ -260,7 +260,7 @@ int linyu_memory_read_physical(unsigned long arg)
 			for (addr = ((unsigned long)mapped + offset) & ~63UL;
 			     addr < (unsigned long)mapped + offset + chunk;
 			     addr += 64)
-				asm volatile("dc cvac, %0" :: "r"(addr));
+				asm volatile("dc cvac, %0" :: "r"(addr) : "memory");
 			dsb(ish);
 		}
 
